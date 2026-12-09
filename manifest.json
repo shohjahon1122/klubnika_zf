@@ -1,0 +1,16 @@
+{
+  "name": "Klubnika ZF",
+  "short_name": "Klubnika ZF",
+  "start_url": "/klubnika_zf/",
+  "scope": "/klubnika_zf/",
+  "display": "standalone",
+  "background_color": "#e91e63",
+  "theme_color": "#e91e63",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
