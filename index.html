@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Klubnika ZF</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#fff5f7;overflow-x:hidden}
+.app-wrap{width:100%;min-height:100vh;background:#fff5f7;display:flex;flex-direction:column;padding-bottom:75px}
+#welcome{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#e91e63,#ff6090);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;z-index:200}
+.logo{width:160px;height:160px;background:#fff;border-radius:50%;display:flex;justify-content:center;align-items:center;margin-bottom:22px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.25);padding:8px;font-size:65px}
+.logo img{width:100%;height:100%;object-fit:contain}
+#welcome h1{font-size:26px;line-height:1.4;margin-bottom:10px}
+#welcome p{font-size:15px;opacity:.95;margin-bottom:32px;max-width:320px}
+.btn-enter{background:#fff;color:#e91e63;border:none;padding:16px 40px;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+header{background:#e91e63;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;width:100%}
+.brand-head{display:flex;align-items:center;gap:8px}
+.mini-logo{width:34px;height:34px;background:#fff;border-radius:50%;padding:2px;object-fit:contain}
+header h2{font-size:16px}
+.h-btns{display:flex;gap:6px;align-items:center}
+.h-btn{background:rgba(0,0,0,.25);color:#fff;border:none;padding:7px 10px;border-radius:14px;font-size:12px;cursor:pointer;font-weight:bold;display:flex;align-items:center}
+.badge{background:#ffeb3b;color:#000;font-weight:bold;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:3px}
+#login-modal,#msg-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:350;justify-content:center;align-items:center;padding:20px}
+.login-box{background:#fff;padding:22px;border-radius:16px;width:100%;max-width:350px;text-align:center;max-height:80vh;overflow-y:auto}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
+.msg-item{background:#e8f5e9;border:1px solid #28a745;border-radius:10px;padding:10px;margin-bottom:8px;text-align:left;font-size:13px}
+#admin-panel{display:none;background:#ffe3ec;padding:14px;border-bottom:2px solid #f8bbd0;width:100%}
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.tab-btn{flex:1;padding:8px 4px;font-size:10px;border:none;background:#e91e63;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap}
+.box input,.box select{width:100%;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;font-size:14px;background:#fff}
+.save-btn{width:100%;padding:11px;background:#28a745;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
+.cat-manage-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:9px 12px;border-radius:8px;margin-top:6px;border:1px solid #f8bbd0;font-size:14px;font-weight:bold}
+.cats{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#fff;border-bottom:1px solid #eee;width:100%}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{padding:8px 18px;border-radius:20px;border:1px solid #e91e63;background:#fff;color:#e91e63;font-size:14px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.cat-btn.active{background:#e91e63;color:#fff}
+.grid{flex:1;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;width:100%}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.08);display:flex;flex-direction:column;position:relative}
+.card img{width:100%;height:140px;object-fit:cover}
+.card-body{padding:10px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.weight{font-size:12px;color:#666}  
+.price{font-size:16px;font-weight:bold;color:#e91e63;margin:5px 0}
+.add-cart-btn{background:#e91e63;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;width:100%}
+.del-btn{position:absolute;top:6px;right:6px;background:red;color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;font-weight:bold}
+#cart-modal{position:fixed;inset:0;width:100%;height:100%;background:#fff;z-index:250;display:none;flex-direction:column}
+.cart-head{background:#e91e63;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.cart-items{flex:1;overflow-y:auto;padding:12px}
+.c-item{display:flex;align-items:center;justify-content:space-between;background:#fff5f7;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #f8bbd0}
+.c-item img{width:50px;height:50px;border-radius:8px;object-fit:cover;margin-right:10px}
+.c-info{flex:1}
+.c-qty{display:flex;align-items:center;gap:8px}
+.q-btn{width:30px;height:30px;border:none;background:#e91e63;color:#fff;border-radius:6px;font-weight:bold;cursor:pointer;font-size:16px}
+.cart-foot{padding:12px 16px;border-top:2px solid #eee;background:#fff}
+.c-input,.c-select{width:100%;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;font-size:14px;background:#fff}
+.card-box{background:#f0f8ff;border:1px dashed #0088cc;padding:9px 12px;border-radius:8px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.copy-btn{background:#0088cc;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer}
+.dc-btn{width:100%;padding:11px;background:#ff6f00;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;margin-bottom:8px}
+.total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:bold;margin-bottom:8px;color:#333;background:#fff5f7;padding:9px 12px;border-radius:8px;border:1px solid #f8bbd0}
+.order-btn{width:100%;padding:14px;background:#e91e63;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+#check-box{display:none;background:#e8f5e9;border:2px dashed #28a745;padding:12px;border-radius:10px;text-align:center}
+.order-card{background:#fff;border:1px solid #f8bbd0;border-radius:10px;padding:10px;margin-bottom:10px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.order-card img{width:100%;max-height:160px;object-fit:contain;margin-top:6px;border-radius:6px}
+.accept-btn{width:100%;padding:9px;background:#28a745;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;margin-top:8px}
+.accepted-badge{background:#e8f5e9;color:#1b5e20;border:1px solid #28a745;padding:7px;border-radius:8px;text-align:center;font-weight:bold;margin-top:8px}
+#client-notify{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:600;justify-content:center;align-items:center;padding:20px}
+.notify-box{background:#fff;padding:25px 20px;border-radius:20px;width:100%;max-width:340px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.3);border-top:6px solid #28a745}
+.float-contact{position:fixed;bottom:18px;right:16px;background:linear-gradient(135deg,#e91e63,#c2185b);color:#fff;border:none;padding:12px 18px;border-radius:30px;font-size:14px;font-weight:bold;box-shadow:0 6px 20px rgba(233,30,99,.45);cursor:pointer;z-index:120;display:flex;align-items:center;gap:6px}
+#contact-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:450;justify-content:center;align-items:center;padding:20px}
+.contact-box{background:#fff;padding:22px;border-radius:20px;width:100%;max-width:340px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.3)}
+.soc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;margin-bottom:9px;border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:bold;text-decoration:none;cursor:pointer}
+.btn-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.btn-tg{background:#0088cc}
+.btn-wa{background:#25D366}
+.btn-call{background:#e91e63}
+#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:500;display:none;text-align:center;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div id="client-notify">
+<div class="notify-box">
+<div style="font-size:52px;margin-bottom:10px">🎉</div>
+<h2 style="color:#28a745;margin-bottom:8px;font-size:20px">Фармоиши шумо бо муваффақият қабул шуд!</h2>
+<p style="color:#555;font-size:14px;margin-bottom:18px;line-height:1.4">Админ фармоиши шуморо тасдиқ кард ва ба омодасозӣ шурӯъ намуд. Ин паём дар қуттии <b>📩</b> сабт шуд!</p>
+<button type="button" class="save-btn" onclick="document.getElementById('client-notify').style.display='none'">Фаҳмо, ташаккур ✅</button>
+</div>
+</div>
+
+<div id="msg-modal">
+<div class="login-box">
+<h3 style="color:#e91e63;margin-bottom:12px">📩 Паёмҳо ва Фармоишҳои қабулшуда</h3>
+<div id="inbox-list"></div>
+<button type="button" onclick="document.getElementById('msg-modal').style.display='none'" style="width:100%;padding:11px;margin-top:8px;border:none;background:#e91e63;color:#fff;border-radius:10px;font-weight:bold">Пӯшидан ✕</button>
+</div>
+</div>
+
+<div id="contact-modal">
+<div class="contact-box">
+<h3 style="color:#e91e63;margin-bottom:6px;font-size:19px">📞 Тамос бо Админ</h3>
+<p style="color:#666;font-size:13px;margin-bottom:16px">Барои саволҳо ва фармоишҳои махсус ба мо нависед ё занг занед:</p>
+<a id="link-ig" href="#" target="_blank" class="soc-btn btn-ig">📸 Instagram</a>
+<a id="link-tg" href="#" target="_blank" class="soc-btn btn-tg">✈️ Telegram</a>
+<a id="link-wa" href="#" target="_blank" class="soc-btn btn-wa">💬 WhatsApp</a>
+<a id="link-tel" href="tel:+992900000000" class="soc-btn btn-call">📞 Занг: +992 900 00 00 00</a>
+<button type="button" onclick="document.getElementById('contact-modal').style.display='none'" style="width:100%;padding:10px;margin-top:4px;border:none;background:#eee;border-radius:10px;font-weight:bold;color:#444">Пӯшидан ✕</button>
+</div>
+</div>
+
+<div class="app-wrap">
+<div id="welcome">
+<div class="logo" id="logo-box">🍓</div>
+<h1>Хуш омадед ба<br>«Klubnika ZF»</h1>
+<p>Клубника в шоколаде, тортҳо ва тӯҳфаҳои нотакрор</p>
+<button type="button" class="btn-enter" onclick="openApp()">Гузаштан ба Меню ➔</button>
+</div>
+
+<div id="login-modal">
+<div class="login-box">
+<h3 style="color:#e91e63;margin-bottom:10px">🔐 Воридшавии Админ</h3>
+<input type="text" id="adm-login" placeholder="Логин (admin1)">
+<input type="password" id="adm-pass" placeholder="Парол (1111)">
+<button type="button" class="save-btn" onclick="doLogin()" style="margin-top:6px">Ворид шудан</button>
+<button type="button" onclick="document.getElementById('login-modal').style.display='none'" style="width:100%;padding:10px;margin-top:6px;border:none;background:#eee;border-radius:8px">Бекор кардан</button>
+</div>
+</div>
+
+<header>
+<div class="brand-head">
+<img src="" class="mini-logo" id="head-logo" style="display:none">
+<h2>Klubnika ZF</h2>
+</div>
+<div class="h-btns">
+<button type="button" class="h-btn" onclick="openCart()">🛒 <span class="badge" id="cart-badge">0 | 0 с.</span></button>
+<button type="button" class="h-btn" id="auth-btn" onclick="toggleAdmin()">🔐 Админ</button>
+<button type="button" class="h-btn" onclick="openInbox()">📩 <span class="badge" id="msg-badge">0</span></button>
+</div>
+</header>
+
+<div id="admin-panel">
+<div style="font-size:12px;font-weight:bold;margin-bottom:6px;color:#c2185b" id="admin-name"></div>
+<div class="tabs">
+<button type="button" class="tab-btn" style="background:#28a745" onclick="showTab('t-orders')">📦 Фармоиш (<span id="ord-count">0</span>)</button>
+<button type="button" class="tab-btn" onclick="showTab('t-prod')">+ Маҳсулот</button>
+<button type="button" class="tab-btn" onclick="showTab('t-cat')">+ Каталог</button>
+<button type="button" class="tab-btn" style="background:#ff9800" onclick="showTab('t-logo')">Лого</button>
+<button type="button" class="tab-btn" style="background:#673ab7" onclick="showTab('t-pay')">Кортҳо</button>
+<button type="button" class="tab-btn" style="background:#0088cc" onclick="showTab('t-soc')">📞 Тамос</button>
+</div>
+<div id="t-orders" class="box"><div id="orders-list"></div></div>
+<div id="t-prod" class="box" style="display:none">
+<select id="p-cat"></select>
+<input type="file" id="p-img" accept="image/*">
+<input type="text" id="p-weight" placeholder="Вазн (масалан: 500 гр)">
+<input type="text" id="p-price" placeholder="Нарх (масалан: 290 сомонӣ)">
+<button type="button" class="save-btn" id="btn-save-prod" onclick="addProd()">Сабт ба Сервер</button>
+</div>
+<div id="t-cat" class="box" style="display:none">
+<input type="text" id="new-cat" placeholder="Номи каталоги нав">
+<button type="button" class="save-btn" onclick="addCat()">+ Иловаи каталог</button>
+<div id="cat-manage-list" style="margin-top:8px"></div>
+</div>
+<div id="t-logo" class="box" style="display:none">
+<input type="file" id="logo-in" accept="image/*">
+<button type="button" class="save-btn" onclick="saveLogo()">Ивази Логотип (Онлайн)</button>
+</div>
+<div id="t-pay" class="box" style="display:none">
+<input type="text" id="dc-in" placeholder="DC Next (рақам ё корт)">
+<input type="text" id="km-in" placeholder="Корти Миллӣ (16 рақам)">
+<input type="text" id="visa-in" placeholder="Visa (16 рақам)">
+<button type="button" class="save-btn" onclick="saveCards()">Сабти рақами кортҳо</button>
+</div>
+<div id="t-soc" class="box" style="display:none">
+<input type="text" id="ig-in" placeholder="Instagram (@username)">
+<input type="text" id="tg-in" placeholder="Telegram (@username)">
+<input type="text" id="wa-in" placeholder="WhatsApp (+992900000000)">
+<input type="text" id="tel-in" placeholder="Рақами телефон барои занг">
+<button type="button" class="save-btn" onclick="saveSocials()">Сабти маълумоти тамос</button>
+</div>
+</div>
+
+<div class="cats" id="cat-list"></div>
+<div class="grid" id="prod-list"></div>
+
+<button type="button" class="float-contact" onclick="openContact()">📞 Тамос бо Админ</button>
+
+<div id="cart-modal">
+<div class="cart-head">
+<h3>🛒 Сабади харид</h3>
+<button type="button" class="h-btn" onclick="closeCart()">✕ Пӯшидан</button>
+</div>
+<div class="cart-items" id="cart-items"></div>
+<div class="cart-foot">
+<div id="order-form-area">
+<select id="pay-method" class="c-select" onchange="updatePayInfo()">
+<option value="DC Next">💳 Пардохт: DC Next</option>
+<option value="Корти Миллӣ">💳 Пардохт: Корти Миллӣ</option>
+<option value="Visa">💳 Пардохт: Visa</option>
+</select>
+<div id="card-display" class="card-box">
+<span id="card-num-text">DC Next: 900000000</span>
+<button type="button" class="copy-btn" onclick="copyCard()">Нусха</button>
+</div>
+<button type="button" id="open-dc-btn" class="dc-btn" onclick="openDCNext()">📲 Гузаштан ба DC Next (Пардохт)</button>
+<input type="tel" id="cust-phone" class="c-input" placeholder="📱 Рақами телефони шумо">
+<input type="text" id="cust-addr" class="c-input" placeholder="📍 Суроғаи расонидан (Адрес)">
+<div class="total-row"><span>Ҳамагӣ:</span><span id="cart-total" style="color:#e91e63">0 сомонӣ</span></div>
+<button type="button" class="order-btn" onclick="submitOrder()">✅ Фармоиш додан</button>
+</div>
+<div id="check-box">
+<div style="font-size:14px;font-weight:bold;color:#1b5e20;margin-bottom:6px">✅ Фармоиш ба Админ рафт!</div>
+<div style="font-size:12px;color:#333;margin-bottom:8px">Лутфан расми чеки пардохтро интихоб карда фиристед:</div>
+<input type="file" id="check-img" accept="image/*" style="margin-bottom:8px">
+<button type="button" class="save-btn" id="btn-send-check" onclick="sendCheck()">📎 Чекро фиристодан</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+var payCards = { "DC Next": "900000000", "Корти Миллӣ": "5058 2700 0000 0000", "Visa": "4276 0000 0000 0000" };
+var socials = { ig: "klubnika_zf", tg: "klubnika_zf", wa: "+992900000000", tel: "+992900000000" };
+var catItems = [
+  { id: 'def1', name: 'Клубника' },
+  { id: 'def2', name: 'Торт' },
+  { id: 'def3', name: 'Меваҳо' },
+  { id: 'def4', name: 'Гулҳо' }
+];
+var prods = [];
+var orders = [];
+var myOrderIds = JSON.parse(localStorage.getItem('kzf_my_orders') || '[]');
+var lastOrderId = myOrderIds.length ? myOrderIds[myOrderIds.length - 1] : null;
+var notifiedIds = JSON.parse(localStorage.getItem('kzf_notified_list') || '[]');
+var cart = [], curCat = 'Клубника', admin = null;
+var admins = {"admin1":"1111","admin2":"2222","admin3":"3333","admin4":"4444"};
+
+function msg(t) {
+  var el = document.getElementById('toast');
+  el.textContent = t; el.style.display = 'block';
+  setTimeout(function() { el.style.display = 'none'; }, 2500);
+}
+
+function parsePrice(s) { return parseFloat(String(s).replace(/[^\d.]/g, '')) || 0; }
+
+function calculateTotals() {
+  var totalQty = 0, totalSum = 0;
+  for (var i = 0; i < cart.length; i++) {
+    totalQty += cart[i].qty;
+    totalSum += parsePrice(cart[i].p) * cart[i].qty;
+  }
+  document.getElementById('cart-badge').textContent = totalQty + ' | ' + totalSum + ' с.';
+  document.getElementById('cart-total').textContent = totalSum + ' сомонӣ';
+  return totalSum;
+}
+
+function openApp() {
+  document.getElementById('welcome').style.display = 'none';
+  renderCats();
+  renderProds();
+}
+
+function renderInbox() {
+  var accepted = orders.filter(function(o) {
+    return myOrderIds.indexOf(o.id) !== -1 && o.status === 'accepted';
+  });
+  document.getElementById('msg-badge').textContent = accepted.length;
+  var box = document.getElementById('inbox-list');
+  if (!box) return;
+  box.textContent = '';
+  if (!accepted.length) {
+    var empty = document.createElement('p');
+    empty.style.cssText = 'color:#777;font-size:13px;padding:15px 0';
+    empty.textContent = 'Ҳоло паёмҳои нав нест.';
+    box.appendChild(empty);
+    return;
+  }
+  for (var i = 0; i < accepted.length; i++) {
+    var o = accepted[i];
+    var card = document.createElement('div');
+    card.className = 'msg-item';
+    var h = document.createElement('div');
+    h.style.cssText = 'font-weight:bold;color:#1b5e20;margin-bottom:4px';
+    h.textContent = '🎉 Фармоиши шумо бо муваффақият қабул шуд!';
+    var d1 = document.createElement('div');
+    d1.textContent = '🕒 Вақт: ' + o.timeStr + ' | Маблағ: ' + o.total;
+    var d2 = document.createElement('div');
+    d2.textContent = '📦 Маҳсулот: ' + o.items;
+    card.appendChild(h); card.appendChild(d1); card.appendChild(d2);
+    box.appendChild(card);
+  }
+}
+
+function openInbox() {
+  renderInbox();
+  document.getElementById('msg-modal').style.display = 'flex';
+}
+
+function updateSocialLinks() {
+  var igUser = (socials.ig || "").replace(/^@/, '').trim();
+  var tgUser = (socials.tg || "").replace(/^@/, '').trim();
+  var waNum = (socials.wa || "").replace(/[^\d]/g, '');
+  var telNum = (socials.tel || "").trim();
+
+  var igEl = document.getElementById('link-ig');
+  if (igUser) { igEl.style.display = 'flex'; igEl.href = "https://" + "instagram" + ".com/" + igUser; igEl.textContent = "📸 Instagram (@" + igUser + ")"; }
+  else { igEl.style.display = 'none'; }
+
+  var tgEl = document.getElementById('link-tg');
+  if (tgUser) { tgEl.style.display = 'flex'; tgEl.href = "https://" + "t" + ".me/" + tgUser; tgEl.textContent = "✈️ Telegram (@" + tgUser + ")"; }
+  else { tgEl.style.display = 'none'; }
+
+  var waEl = document.getElementById('link-wa');
+  if (waNum) { waEl.style.display = 'flex'; waEl.href = "https://" + "wa" + ".me/" + waNum; waEl.textContent = "💬 WhatsApp (" + socials.wa + ")"; }
+  else { waEl.style.display = 'none'; }
+
+  var telEl = document.getElementById('link-tel');
+  if (telNum) { telEl.style.display = 'flex'; telEl.href = "tel:" + telNum; telEl.textContent = "📞 Занг: " + telNum; }
+  else { telEl.style.display = 'none'; }
+}
+
+function openContact() {
+  updateSocialLinks();
+  document.getElementById('contact-modal').style.display = 'flex';
+}
+
+function toggleAdmin() {
+  if (admin) {
+    admin = null;
+    document.getElementById('admin-panel').style.display = 'none';
+    document.getElementById('auth-btn').textContent = '🔐 Админ';
+    renderProds();
+    return;
+  }
+  document.getElementById('login-modal').style.display = 'flex';
+}
+
+function doLogin() {
+  var l = document.getElementById('adm-login').value.trim();
+  var p = document.getElementById('adm-pass').value.trim();
+  if (admins[l] === p) {
+    admin = l;
+    document.getElementById('login-modal').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('admin-name').textContent = "Админ: " + admin;
+    document.getElementById('auth-btn').textContent = '🚪 Баромад';
+    document.getElementById('dc-in').value = payCards["DC Next"] || "";
+    document.getElementById('km-in').value = payCards["Корти Миллӣ"] || "";
+    document.getElementById('visa-in').value = payCards["Visa"] || "";
+    document.getElementById('ig-in').value = socials.ig || "";
+    document.getElementById('tg-in').value = socials.tg || "";
+    document.getElementById('wa-in').value = socials.wa || "";
+    document.getElementById('tel-in').value = socials.tel || "";
+    renderCats();
+    renderOrders();
+    renderProds();
+    msg("Хуш омадед, " + admin);
+  } else {
+    msg("Логин ё парол хато!");
+  }
+}
+
+function showTab(id) {
+  var list = ['t-orders','t-prod','t-cat','t-logo','t-pay','t-soc'];
+  for (var i = 0; i < list.length; i++) {
+    document.getElementById(list[i]).style.display = (list[i] === id) ? 'block' : 'none';
+  }
+}
+
+function renderCats() {
+  var l = document.getElementById('cat-list');
+  var s = document.getElementById('p-cat');
+  var m = document.getElementById('cat-manage-list');
+  l.textContent = ''; s.textContent = '';
+  if (m) m.textContent = '';
+
+  for (var i = 0; i < catItems.length; i++) {
+    (function(item) {
+      var c = item.name;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-btn' + (c === curCat ? ' active' : '');
+      b.textContent = c;
+      b.onclick = function() { curCat = c; renderCats(); renderProds(); };
+      l.appendChild(b);
+
+      var o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      s.appendChild(o);
+
+      if (m) {
+        var row = document.createElement('div');
+        row.className = 'cat-manage-item';
+        var sp = document.createElement('span');
+        sp.textContent = c;
+        var delB = document.createElement('button');
+        delB.type = 'button';
+        delB.textContent = '✕ Нест кардан';
+        delB.style.cssText = 'background:red;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;font-weight:bold';
+        delB.onclick = function() { window.delCat(item.id); };
+        row.appendChild(sp);
+        row.appendChild(delB);
+        m.appendChild(row);
+      }
+    })(catItems[i]);
+  }
+}
+function updatePayInfo() {
+  var method = document.getElementById('pay-method').value;
+  var box = document.getElementById('card-display'), dcBtn = document.getElementById('open-dc-btn');
+  if (payCards[method]) { box.style.display = 'flex'; document.getElementById('card-num-text').textContent = method + ': ' + payCards[method]; }
+  else { box.style.display = 'none'; }
+  dcBtn.style.display = (method === "DC Next") ? 'block' : 'none';
+}
+
+function openDCNext() {
+  var num = payCards["DC Next"] || "";
+  if (num && navigator.clipboard) {
+    navigator.clipboard.writeText(num);
+  }
+  msg("Рақами DC Next нусха шуд: " + num);
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
+    window.location.href = "intent://open#Intent;scheme=dcnext;package=tj.dc.next;end";
+  } else {
+    window.location.href = "dcnext://";
+    setTimeout(function() {
+      window.location.href = "https://" + "apps.apple" + ".com/app/dc-next/id1462835398";
+    }, 1500);
+  }
+}
+
+function copyCard() {
+  var method = document.getElementById('pay-method').value;
+  if (payCards[method] && navigator.clipboard) {
+    navigator.clipboard.writeText(payCards[method]);
+    msg("Нусхабардорӣ шуд: " + payCards[method]);
+  }
+}
+
+function addToCart(id) {
+  var item = null;
+  for (var i = 0; i < prods.length; i++) { if (prods[i].id === id) item = prods[i]; }
+  if (!item) return;
+  var found = null;
+  for (var j = 0; j < cart.length; j++) { if (cart[j].id === id) found = cart[j]; }
+  if (found) found.qty++;
+  else cart.push({ id: item.id, cat: item.cat, w: item.w, p: item.p, img: item.img, qty: 1 });
+  calculateTotals();
+  msg("Ба корзина илова шуд!");
+}
+
+function openCart() {
+  document.getElementById('cart-modal').style.display = 'flex';
+  document.getElementById('order-form-area').style.display = 'block';
+  document.getElementById('check-box').style.display = 'none';
+  updatePayInfo();
+  renderCart();
+}
+
+function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+
+function changeQty(id, d) {
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      cart[i].qty += d;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      break;
+    }
+  }
+  renderCart();
+}
+
+function renderCart() {
+  var box = document.getElementById('cart-items'); box.textContent = ''; calculateTotals();
+  if (!cart.length) {
+    var emptyP = document.createElement('p');
+    emptyP.style.cssText = 'text-align:center;color:#888;margin-top:40px';
+    emptyP.textContent = 'Корзина холӣ аст 🛒';
+    box.appendChild(emptyP);
+    return;
+  }
+  for (var i = 0; i < cart.length; i++) {
+    (function(item) {
+      var unitPrice = parsePrice(item.p), itemTotal = unitPrice * item.qty;
+      var row = document.createElement('div'); row.className = 'c-item';
+      var img = document.createElement('img'); img.src = item.img;
+      var info = document.createElement('div'); info.className = 'c-info';
+      var title = document.createElement('div'); title.style.cssText = 'font-weight:bold;font-size:13px';
+      title.textContent = item.cat + ' (' + item.w + ')';
+      var sub = document.createElement('div'); sub.style.cssText = 'color:#666;font-size:11px';
+      sub.textContent = unitPrice + ' с. × ' + item.qty + ' = ' + itemTotal + ' сомонӣ';
+      info.appendChild(title); info.appendChild(sub);
+
+      var qtyBox = document.createElement('div'); qtyBox.className = 'c-qty';
+      var bMinus = document.createElement('button'); bMinus.type = 'button'; bMinus.className = 'q-btn'; bMinus.textContent = '-';
+      bMinus.onclick = function() { changeQty(item.id, -1); };
+      var qSpan = document.createElement('span'); qSpan.style.cssText = 'font-weight:bold;font-size:14px'; qSpan.textContent = item.qty;
+      var bPlus = document.createElement('button'); bPlus.type = 'button'; bPlus.className = 'q-btn'; bPlus.textContent = '+';
+      bPlus.onclick = function() { changeQty(item.id, 1); };
+      qtyBox.appendChild(bMinus); qtyBox.appendChild(qSpan); qtyBox.appendChild(bPlus);
+
+      row.appendChild(img); row.appendChild(info); row.appendChild(qtyBox);
+      box.appendChild(row);
+    })(cart[i]);
+  }
+}
+
+function renderOrders() {
+  document.getElementById('ord-count').textContent = orders.length;
+  var box = document.getElementById('orders-list'); if (!box) return; box.textContent = '';
+  if (!orders.length) {
+    var p = document.createElement('p');
+    p.style.cssText = 'text-align:center;color:#666;font-size:12px;padding:10px';
+    p.textContent = 'Фармоишҳои нав нестанд.';
+    box.appendChild(p);
+    return;
+  }
+  for (var i = 0; i < orders.length; i++) {
+    (function(o) {
+      var div = document.createElement('div'); div.className = 'order-card';
+      var top = document.createElement('div');
+      top.style.cssText = 'display:flex;justify-content:space-between;color:#e91e63;font-weight:bold;margin-bottom:4px';
+      var sp = document.createElement('span'); sp.textContent = '🕒 ' + o.timeStr + ' | ' + o.total;
+      var delB = document.createElement('button'); delB.type = 'button'; delB.textContent = '✕';
+      delB.style.cssText = 'background:red;color:#fff;border:none;border-radius:4px;padding:2px 6px';
+      delB.onclick = function() { window.delOrder(o.id); };
+      top.appendChild(sp); top.appendChild(delB); div.appendChild(top);
+
+      var d1 = document.createElement('div'); d1.textContent = 'Маҳсулот: ' + o.items; div.appendChild(d1);
+      var d2 = document.createElement('div'); d2.textContent = 'Пардохт: ' + o.pay; div.appendChild(d2);
+      var d3 = document.createElement('div'); d3.textContent = 'Тел: ' + o.phone + ' | Суроға: ' + o.addr; div.appendChild(d3);
+
+      if (o.checkImg) {
+        var cLbl = document.createElement('div'); cLbl.style.cssText = 'color:green;font-weight:bold;margin-top:4px'; cLbl.textContent = '📎 Чеки пардохт:';
+        var cImg = document.createElement('img'); cImg.src = o.checkImg;
+        div.appendChild(cLbl); div.appendChild(cImg);
+      } else {
+        var wLbl = document.createElement('div'); wLbl.style.cssText = 'color:#ff9800;margin-top:4px'; wLbl.textContent = '⏳ Чек интизор аст...';
+        div.appendChild(wLbl);
+      }
+
+      if (o.status === 'accepted') {
+        var accDiv = document.createElement('div'); accDiv.className = 'accepted-badge'; accDiv.textContent = '✅ Фармоиш қабул шуд';
+        div.appendChild(accDiv);
+      } else {
+        var accBtn = document.createElement('button'); accBtn.type = 'button'; accBtn.className = 'accept-btn'; accBtn.textContent = '✅ Қабул кардани фармоиш';
+        accBtn.onclick = function() { window.acceptOrder(o.id); };
+        div.appendChild(accBtn);
+      }
+      box.appendChild(div);
+    })(orders[i]);
+  }
+}
+
+function renderProds() {
+  var g = document.getElementById('prod-list'); g.textContent = '';
+  var f = prods.filter(function(x) { return x.cat === curCat; });
+  if (!f.length) {
+    var empty = document.createElement('p');
+    empty.style.cssText = 'grid-column:span 2;text-align:center;color:#888;margin-top:20px';
+    empty.textContent = 'Дар ин каталог маҳсулот нест.';
+    g.appendChild(empty);
+    return;
+  }
+  for (var i = 0; i < f.length; i++) {
+    (function(x) {
+      var d = document.createElement('div'); d.className = 'card';
+      if (admin) {
+        var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'del-btn'; delB.textContent = '✕';
+        delB.onclick = function() { window.delProd(x.id); };
+        d.appendChild(delB);
+      }
+      var img = document.createElement('img'); img.src = x.img; d.appendChild(img);
+      var body = document.createElement('div'); body.className = 'card-body';
+      var wDiv = document.createElement('div'); wDiv.className = 'weight'; wDiv.textContent = 'Вазн: ' + x.w;
+      var pDiv = document.createElement('div'); pDiv.className = 'price'; pDiv.textContent = x.p;
+      var addB = document.createElement('button'); addB.type = 'button'; addB.className = 'add-cart-btn'; addB.textContent = '+ Ба корзина';
+      addB.onclick = function() { addToCart(x.id); };
+      body.appendChild(wDiv); body.appendChild(pDiv); body.appendChild(addB);
+      d.appendChild(body);
+      g.appendChild(d);
+    })(f[i]);
+  }
+}
+
+function compressImg(file, maxW, cb) {
+  var r = new FileReader();
+  r.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var c = document.createElement('canvas');
+      var scale = maxW / img.width; if (scale > 1) scale = 1;
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+updateSocialLinks();
+renderCats();
+renderProds();
+</script>
+<script type="module">
+const cdn = "https://" + "www." + "gstatic" + ".com/firebasejs/10.12.0/";
+const { initializeApp } = await import(cdn + "firebase-app.js");
+const { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, setDoc, updateDoc, query, orderBy } = await import(cdn + "firebase-firestore.js");
+
+const app = initializeApp({
+  apiKey: "AIzaSyADmhFVHZQMYuDQ5xvpX5fA9PMVNpp-eE",
+  authDomain: "klubnika-zf" + ".firebaseapp.com",
+  projectId: "klubnika-zf",
+  storageBucket: "klubnika-zf" + ".firebasestorage.app",
+  messagingSenderId: "25475002303",
+  appId: "1:25475002303:web:f04b50285ff975fb7e7b0a"
+});
+const db = getFirestore(app);
+
+onSnapshot(doc(db, "settings", "main"), (snap) => {
+  if (snap.exists()) {
+    let d = snap.data();
+    if (d.cards) window.payCards = d.cards;
+    if (d.socials) { window.socials = d.socials; window.updateSocialLinks(); }
+    if (d.logo) {
+      let lBox = document.getElementById('logo-box');
+      lBox.textContent = '';
+      let lImg = document.createElement('img'); lImg.src = d.logo;
+      lBox.appendChild(lImg);
+      let hl = document.getElementById('head-logo');
+      hl.src = d.logo; hl.style.display = 'block';
+    }
+    window.updatePayInfo();
+  }
+});
+
+onSnapshot(query(collection(db, "categories"), orderBy("time")), async (snap) => {
+  if (snap.empty) {
+    const defaults = ['Клубника','Торт','Меваҳо','Гулҳо'];
+    for (let i = 0; i < defaults.length; i++) {
+      await addDoc(collection(db, "categories"), { name: defaults[i], time: Date.now() + i });
+    }
+  } else {
+    window.catItems = snap.docs.map(d => ({ id: d.id, name: d.data().name }));
+    let names = window.catItems.map(x => x.name);
+    if (!names.includes(window.curCat) && names.length > 0) window.curCat = names[0];
+    window.renderCats();
+    window.renderProds();
+  }
+});
+
+onSnapshot(query(collection(db, "products"), orderBy("time", "desc")), (snap) => {
+  window.prods = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  window.renderProds();
+});
+
+onSnapshot(query(collection(db, "orders"), orderBy("time", "desc")), (snap) => {
+  window.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  window.renderOrders();
+  window.renderInbox();
+
+  let newAccepted = window.orders.find(x => window.myOrderIds.indexOf(x.id) !== -1 && x.status === 'accepted' && window.notifiedIds.indexOf(x.id) === -1);
+  if (newAccepted) {
+    window.notifiedIds.push(newAccepted.id);
+    localStorage.setItem('kzf_notified_list', JSON.stringify(window.notifiedIds));
+    document.getElementById('client-notify').style.display = 'flex';
+  }
+});
+
+window.acceptOrder = async (id) => {
+  try {
+    await updateDoc(doc(db, "orders", id), { status: "accepted" });
+    window.msg("✅ Фармоиш қабул шуд ва ба қуттии 📩-и мизоҷ рафт!");
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.saveSocials = async () => {
+  try {
+    window.socials = {
+      ig: document.getElementById('ig-in').value.trim(),
+      tg: document.getElementById('tg-in').value.trim(),
+      wa: document.getElementById('wa-in').value.trim(),
+      tel: document.getElementById('tel-in').value.trim()
+    };
+    await setDoc(doc(db, "settings", "main"), { socials: window.socials }, { merge: true });
+    window.updateSocialLinks();
+    window.msg("✅ Маълумоти тамос сабт шуд!");
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.addCat = async () => {
+  try {
+    let n = document.getElementById('new-cat').value.trim();
+    if (!n) { window.msg("Номи каталогро нависед!"); return; }
+    let exists = window.catItems.some(x => x.name.toLowerCase() === n.toLowerCase());
+    if (!exists) {
+      await addDoc(collection(db, "categories"), { name: n, time: Date.now() });
+      document.getElementById('new-cat').value = '';
+      window.curCat = n;
+      window.msg("✅ Каталог илова шуд!");
+    } else {
+      window.msg("Ин каталог аллакай ҳаст!");
+    }
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.delCat = async (id) => {
+  try {
+    if (window.catItems.length <= 1) { window.msg("Ақаллан 1 каталог бояд монад!"); return; }
+    if (id.startsWith('def')) {
+      window.catItems = window.catItems.filter(x => x.id !== id);
+      window.renderCats();
+    } else {
+      await deleteDoc(doc(db, "categories", id));
+    }
+    window.msg("✅ Каталог нест шуд!");
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.addProd = () => {
+  let c = document.getElementById('p-cat').value, w = document.getElementById('p-weight').value.trim(), p = document.getElementById('p-price').value.trim(), f = document.getElementById('p-img');
+  if (!w || !p || !f.files || f.files.length === 0) { window.msg("Сурат, вазн ва нархро пур кунед!"); return; }
+  let btn = document.getElementById('btn-save-prod'); btn.textContent = "Боргузорӣ..."; btn.disabled = true;
+  window.compressImg(f.files[0], 450, async (base64) => {
+    try {
+      await addDoc(collection(db, "products"), { cat: c, w: w, p: p, img: base64, time: Date.now() });
+      document.getElementById('p-weight').value = ''; document.getElementById('p-price').value = ''; f.value = '';
+      window.curCat = c; window.msg("✅ Маҳсулот сабт шуд!");
+    } catch (e) { window.msg("Хато: " + e.message); }
+    btn.textContent = "Сабт ба Сервер"; btn.disabled = false;
+  });
+};
+
+window.saveLogo = () => {
+  let f = document.getElementById('logo-in');
+  if (!f.files || f.files.length === 0) { window.msg("Сурати логотипро интихоб кунед!"); return; }
+  window.msg("Логотип бор мешавад...");
+  window.compressImg(f.files[0], 280, async (base64) => {
+    try {
+      await setDoc(doc(db, "settings", "main"), { logo: base64 }, { merge: true });
+      window.msg("✅ Логотип иваз шуд!");
+    } catch (e) { window.msg("Хато: " + e.message); }
+  });
+};
+
+window.saveCards = async () => {
+  try {
+    window.payCards["DC Next"] = document.getElementById('dc-in').value.trim();
+    window.payCards["Корти Миллӣ"] = document.getElementById('km-in').value.trim();
+    window.payCards["Visa"] = document.getElementById('visa-in').value.trim();
+    await setDoc(doc(db, "settings", "main"), { cards: window.payCards }, { merge: true });
+    window.updatePayInfo(); window.msg("✅ Рақами кортҳо сабт шуданд!");
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.delProd = async (id) => { await deleteDoc(doc(db, "products", id)); window.msg("Маҳсулот нест шуд!"); };
+window.delOrder = async (id) => { await deleteDoc(doc(db, "orders", id)); window.msg("Фармоиш нест шуд!"); };
+
+window.submitOrder = async () => {
+  try {
+    if (!window.cart.length) { window.msg("Аввал маҳсулотро интихоб кунед!"); return; }
+    let phone = document.getElementById('cust-phone').value.trim(), addr = document.getElementById('cust-addr').value.trim(), payMethod = document.getElementById('pay-method').value;
+    if (!phone || !addr) { window.msg("Телефон ва суроғаро нависед!"); return; }
+    let tot = window.calculateTotals();
+    let itemsText = window.cart.map(i => `${i.cat} (${i.w}) x${i.qty}`).join(', ');
+    let docRef = await addDoc(collection(db, "orders"), {
+      items: itemsText, total: tot + ' сомонӣ', pay: payMethod, phone: phone, addr: addr,
+      timeStr: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}), time: Date.now(), checkImg: '', status: 'pending'
+    });
+    window.lastOrderId = docRef.id;
+    window.myOrderIds.push(docRef.id);
+    localStorage.setItem('kzf_my_orders', JSON.stringify(window.myOrderIds));
+    window.cart.length = 0; window.calculateTotals(); window.renderCart();
+    document.getElementById('order-form-area').style.display = 'none';
+    document.getElementById('check-box').style.display = 'block';
+    window.msg("✅ Фармоиш рафт! Мунтазири тасдиқи Админ...");
+  } catch (e) { window.msg("Хато: " + e.message); }
+};
+
+window.sendCheck = () => {
+  let f = document.getElementById('check-img');
+  if (!f || !f.files || f.files.length === 0) { window.msg("Расми чекро интихоб кунед!"); return; }
+  let btn = document.getElementById('btn-send-check'); btn.textContent = "Фиристода мешавад..."; btn.disabled = true;
+  window.compressImg(f.files[0], 450, async (base64) => {
+    try {
+      if (window.lastOrderId) await updateDoc(doc(db, "orders", window.lastOrderId), { checkImg: base64 });
+      f.value = ''; window.msg("✅ Чек ба Админ рафт!"); window.closeCart();
+    } catch (e) { window.msg("Хато: " + e.message); }
+    btn.textContent = "📎 Чекро фиристодан"; btn.disabled = false;
+  });
+};
+</script>
+</body>
+</html>
